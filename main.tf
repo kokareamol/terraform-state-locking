@@ -5,9 +5,10 @@ provider "aws" {
 
 terraform {
   backend "s3" {
-    bucket = "amol-terra-deletelater"
-    key    = "workspace.statefile"
-    region = "us-east-1"
+    bucket         = "amol-terra-deletelater"
+    key            = "workspace.statefile"
+    region         = "us-east-1"
+    dynamodb_table = "terraform-lock-table"
   }
 }
 
